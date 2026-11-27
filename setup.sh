@@ -23,6 +23,13 @@ detect_target() {
     esac
 }
 
+add_to_github_path() {
+    local dir safe
+    dir="$1"
+    safe="$(printf '%s' "${dir}" | tr -d '\n\r')"
+    printf '%s\n' "${safe}" >> "${GITHUB_PATH}"
+}
+
 strip_v() {
     local version="$1"
     printf '%s' "${version#v}"
@@ -39,6 +46,11 @@ resolve_latest() {
 resolve_version() {
     local repo="$1"
     local requested="$2"
+
+    if [[ "${requested}" == *$'\n'* || "${requested}" == *$'\r'* ]]; then
+        echo "::error::Invalid version requested for ${repo}: must not contain newline characters" >&2
+        exit 1
+    fi
 
     if [[ "${requested}" == "latest" ]]; then
         resolve_latest "${repo}"
@@ -117,8 +129,7 @@ install_release_binary() {
 
     if [[ -x "${install_dir}/${name}" ]]; then
         echo "${name} v${version} already installed at ${install_dir}/${name}"
-        printf '%s' "${install_dir}" | tr -d '\n\r' >> "${GITHUB_PATH}"
-        printf '\n' >> "${GITHUB_PATH}"
+        add_to_github_path "${install_dir}"
         export PATH="${install_dir}:${PATH}"
         return
     fi
@@ -135,8 +146,7 @@ install_release_binary() {
         rm -f "${asset}" "SHA256SUMS"
     )
     chmod +x "${install_dir}/${name}"
-    printf '%s' "${install_dir}" | tr -d '\n\r' >> "${GITHUB_PATH}"
-    printf '\n' >> "${GITHUB_PATH}"
+    add_to_github_path "${install_dir}"
     export PATH="${install_dir}:${PATH}"
 }
 
@@ -157,8 +167,7 @@ install_runseal_from_source() {
         cp target/release/runseal "${install_dir}/runseal"
     )
     chmod +x "${install_dir}/runseal"
-    printf '%s' "${install_dir}" | tr -d '\n\r' >> "${GITHUB_PATH}"
-    printf '\n' >> "${GITHUB_PATH}"
+    add_to_github_path "${install_dir}"
     export PATH="${install_dir}:${PATH}"
 }
 
