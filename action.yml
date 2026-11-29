@@ -4,6 +4,7 @@ author: "Always Further"
 branding:
   icon: shield
   color: purple
+
 inputs:
   run:
     description: "Command to execute inside the sandbox"
@@ -40,6 +41,7 @@ inputs:
     description: "Export nono audit evidence as a GitHub Actions artifact. Set to 'artifact' or 'true' to enable."
     required: false
     default: "false"
+
 runs:
   using: "composite"
   steps:
