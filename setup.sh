@@ -23,6 +23,13 @@ detect_target() {
     esac
 }
 
+add_to_github_path() {
+    local dir="$1"
+    local safe
+    safe="$(printf '%s' "${dir}" | tr -d '\n\r')"
+    printf '%s\n' "${safe}" >> "${GITHUB_PATH}"
+}
+
 strip_v() {
     local version="$1"
     printf '%s' "${version#v}"
@@ -179,7 +186,7 @@ install_release_binary() {
     if [[ -x "${install_dir}/${name}" ]]; then
         echo "${name} v${version} already installed at ${install_dir}/${name}"
         verify_cached_binary "${name}" "${repo}" "${version}" "${target}" "${install_dir}" "${asset}"
-        echo "${install_dir}" >> "${GITHUB_PATH}"
+        add_to_github_path "${install_dir}"
         export PATH="${install_dir}:${PATH}"
         return
     fi
@@ -200,7 +207,7 @@ install_release_binary() {
         rm -f "${asset}" "${sums_asset}"
     )
     chmod +x "${install_dir}/${name}"
-    echo "${install_dir}" >> "${GITHUB_PATH}"
+    add_to_github_path "${install_dir}"
     export PATH="${install_dir}:${PATH}"
 }
 
@@ -221,7 +228,7 @@ install_runseal_from_source() {
         cp target/release/runseal "${install_dir}/runseal"
     )
     chmod +x "${install_dir}/runseal"
-    echo "${install_dir}" >> "${GITHUB_PATH}"
+    add_to_github_path "${install_dir}"
     export PATH="${install_dir}:${PATH}"
 }
 
