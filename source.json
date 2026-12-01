@@ -4,9 +4,8 @@
   "version": "v0.3.4",
   "commit_sha": "64a88359c3ed9e53220af539c01aa73e35e96b21",
   "url": "https://github.com/always-further/runseal",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:ed9f2a1f4d14b6e98717d803529bd6a7aca3b9c88b00cc04ca90e1649611332a"
+  "harden_agent_version": "2"
 }
